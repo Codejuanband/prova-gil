@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gerenciador de Atividades</title>
+    <link href="home.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+</head>
+<body>
+<nav class="navbar d-flex justify-content-center">GERENCIADOR DE ATIVIDADES</nav>
+
+<div class="container">
+    <div class="row g-2 mb-2">
+        <div class="col-md-5">
+            <div class="form p-2">
+                <h5>ADICIONAR ATIVIDADE</h5>
+                <form id="form-todo" class="form-input d-flex flex-column">
+                    <input id="descricao" class="form-input-text" type="text" placeholder=""Ex: Reunião com equipe, Estudar HTML, Revisar projeto..." required>
+                    <select id="tipo" class="form-input-select" required>
+                        <option class="form-input-select-disabled" value="" disabled selected>Tipo da atividade</option>
+                        <option value="Acadêmica">Acadêmica</option>
+                        <option value="Doméstica">Doméstica</option>
+                        <option value="Física">Física</option>
+                        <option value="Lazer/Recreativa">Lazer/Recreativa</option>
+                    </select>
+                    <input id="data" class="form-input-date" type="date" required>
+                    <button class="button-save" type="submit">Salvar</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="graph p-2">
+                <div id="chart-atividades" style="width: 100%; height: 135px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-2 mb-2">
+        <div class="col-md-4">
+            <div class="box-status box-status-open">PENDENTES: <span id="total-open" class="ms-2">0</span></div>
+        </div>
+        <div class="col-md-4">
+            <div class="box-status box-status-finished">FINALIZADAS: <span id="total-finished" class="ms-2">0</span></div>
+        </div>
+        <div class="col-md-4">
+            <div class="box-status box-status-total">TOTAL: <span id="total-all" class="ms-2">0</span></div>
+        </div>
+    </div>
+
+    <div class="row g-2 mb-2">
+        <div class="col-12">
+            <div class="form-search px-2">
+                <h5>FILTRO DE ATIVIDADES</h5>
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <select id="filtro-tipo" class="form-input-select">
+                            <option value="Todos">Todos os tipos de atividades</option>
+                            <option value="Acadêmica">Acadêmica</option>
+                            <option value="Doméstica">Doméstica</option>
+                            <option value="Física">Física</option>
+                            <option value="Lazer/Recreativa">Lazer/Recreativa</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="box-checks">
+                            <label><input id="filtro-open" type="checkbox" checked> Pendentes</label>
+                            <label><input id="filtro-finished" type="checkbox" checked> Finalizadas</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-2">
+        <div class="col-12">
+            <div class="box-table">
+                <table class="table table-striped mb-0">
+                    <thead>
+                    <tr>
+                        <th class="text-table">Atividade</th>
+                        <th class="text-table">Classificação</th>
+                        <th class="text-table">Data</th>
+                        <th class="text-table text-center">Ações</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tbody-atividades"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script src="home.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous">
+</script>
+
+
+
+</body>
+</html>
